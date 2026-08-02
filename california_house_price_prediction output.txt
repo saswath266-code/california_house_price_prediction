@@ -1,0 +1,98 @@
+PS C:\python> py california_house_price_prediction.py
+   MedInc  HouseAge  AveRooms  AveBedrms  Population  AveOccup  Latitude  Longitude  MedHouseVal
+0  8.3252      41.0  6.984127   1.023810       322.0  2.555556     37.88    -122.23        4.526
+1  8.3014      21.0  6.238137   0.971880      2401.0  2.109842     37.86    -122.22        3.585
+2  7.2574      52.0  8.288136   1.073446       496.0  2.802260     37.85    -122.24        3.521
+3  5.6431      52.0  5.817352   1.073059       558.0  2.547945     37.85    -122.25        3.413
+4  3.8462      52.0  6.281853   1.081081       565.0  2.181467     37.85    -122.25        3.422
+Shape of Dataset:
+(20640, 9)
+
+Column Names:
+Index(['MedInc', 'HouseAge', 'AveRooms', 'AveBedrms', 'Population', 'AveOccup',
+       'Latitude', 'Longitude', 'MedHouseVal'],
+      dtype='str')
+
+Information:
+<class 'pandas.DataFrame'>
+RangeIndex: 20640 entries, 0 to 20639
+Data columns (total 9 columns):
+ #   Column       Non-Null Count  Dtype  
+---  ------       --------------  -----  
+ 0   MedInc       20640 non-null  float64
+ 1   HouseAge     20640 non-null  float64
+ 2   AveRooms     20640 non-null  float64
+ 3   AveBedrms    20640 non-null  float64
+ 4   Population   20640 non-null  float64
+ 5   AveOccup     20640 non-null  float64
+ 6   Latitude     20640 non-null  float64
+ 7   Longitude    20640 non-null  float64
+ 8   MedHouseVal  20640 non-null  float64
+dtypes: float64(9)
+memory usage: 1.4 MB
+
+Statistical Summary:
+             MedInc      HouseAge      AveRooms  ...      Latitude     Longitude   MedHouseVal
+count  20640.000000  20640.000000  20640.000000  ...  20640.000000  20640.000000  20640.000000
+mean       3.870671     28.639486      5.429000  ...     35.631861   -119.569704      2.068558
+std        1.899822     12.585558      2.474173  ...      2.135952      2.003532      1.153956
+min        0.499900      1.000000      0.846154  ...     32.540000   -124.350000      0.149990
+25%        2.563400     18.000000      4.440716  ...     33.930000   -121.800000      1.196000
+50%        3.534800     29.000000      5.229129  ...     34.260000   -118.490000      1.797000
+75%        4.743250     37.000000      6.052381  ...     37.710000   -118.010000      2.647250
+max       15.000100     52.000000    141.909091  ...     41.950000   -114.310000      5.000010
+
+[8 rows x 9 columns]
+
+Missing Values:
+MedInc         0
+HouseAge       0
+AveRooms       0
+AveBedrms      0
+Population     0
+AveOccup       0
+Latitude       0
+Longitude      0
+MedHouseVal    0
+dtype: int64
+MAE : 0.5332001304956555
+MSE : 0.5558915986952442
+RMSE: 0.7455813830127763
+R² Score: 0.575787706032451
+     Actual  Predicted
+0   0.47700   0.719123
+1   0.45800   1.764017
+2   5.00001   2.709659
+3   2.18600   2.838926
+4   2.78000   2.604657
+5   1.58700   2.011754
+6   1.98200   2.645500
+7   1.57500   2.168755
+8   3.40000   2.740746
+9   4.46600   3.915615
+10  1.23200   0.938962
+11  2.53900   1.901222
+12  2.15100   1.758712
+13  2.20500   2.250160
+14  2.19800   2.540870
+15  1.36200   1.917405
+16  1.78400   2.386483
+17  1.87500   2.010930
+18  1.39800   2.227409
+19  1.37500   1.118532
+Intercept:
+-37.02327770606416
+
+Coefficients:
+      Feature  Coefficient
+0      MedInc     0.448675
+1    HouseAge     0.009724
+2    AveRooms    -0.123323
+3   AveBedrms     0.783145
+4  Population    -0.000002
+5    AveOccup    -0.003526
+6    Latitude    -0.419792
+7   Longitude    -0.433708
+
+Regression Equation:
+Price = -37.0233 + (0.4487 × MedInc) + (0.0097 × HouseAge) + (-0.1233 × AveRooms) + (0.7831 × AveBedrms) + (-0.0000 × Population) + (-0.0035 × AveOccup) + (-0.4198 × Latitude) + (-0.4337 × Longitude)
